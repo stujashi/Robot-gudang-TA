@@ -1,0 +1,9 @@
+{
+  "id_gudang": "G001",
+  "nama_gudang": "Gudang Paket",
+  "lebar": 10,
+  "tinggi": 10,
+  "jumlah_kotak": 100,
+  "koordinat_minimum": 0,
+  "koordinat_maksimum": 9
+}
