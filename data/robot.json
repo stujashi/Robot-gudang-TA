@@ -1,0 +1,19 @@
+{
+  "id_robot": "R001",
+  "nama_robot": "Robot Gudang 1",
+  "posisi_awal": {
+    "x": 0,
+    "y": 0
+  },
+  "status": "idle",
+  "arah_pergerakan": [
+    "atas",
+    "bawah",
+    "kiri",
+    "kanan"
+  ],
+  "biaya_per_langkah": 1,
+  "gerakan_diagonal": false,
+  "algoritma": "A*",
+  "heuristik": "Manhattan Distance"
+}
