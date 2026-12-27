@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S08_optimal_path_tiebreak_8x8",
+  "title": "Uji Optimalitas: Jalur Pintas vs Jalur Luar (8x8, 2 Item)",
+  "description": "Terdapat dua jalur utama menuju item. Menguji konsistensi heuristik A* agar tetap menghasilkan total cost yang identik dengan UCS.",
+  "width": 8,
+  "height": 8,
+  "robot_capacity": 2,
+  "start": [0, 0],
+  "goal": [7, 7],
+  "obstacles": [
+    [2, 0], [2, 1], [2, 2], [2, 3],
+    [2, 5], [2, 6],
+    [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [4, 7],
+    [5, 2], [6, 2]
+  ],
+  "items": [
+    [3, 3],
+    [6, 5]
+  ],
+  "expected_reachable": true
+}
