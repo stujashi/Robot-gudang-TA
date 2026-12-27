@@ -1,0 +1,17 @@
+{
+  "scenario_id": "S14_edge_unreachable_tengah_10x10_1item",
+  "title": "Edge Case: Item Tunggal Terkurung di Tengah (10x10, 1 Item)",
+  "description": "Satu-satunya pesanan berada di [5,5] dan dikelilingi 4 rintangan ortogonal sehingga seluruh trip unreachable.",
+  "width": 10,
+  "height": 10,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [4, 5], [6, 5], [5, 4], [5, 6]
+  ],
+  "items": [
+    [5, 5]
+  ],
+  "expected_reachable": false
+}
