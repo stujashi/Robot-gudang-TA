@@ -1,0 +1,18 @@
+{
+  "scenario_id": "S10_edge_goal_blocked_8x8",
+  "title": "Edge Case: Titik Goal Terkurung (8x8, 2 Item)",
+  "description": "Semua item dapat dijangkau dari start, namun titik akhir (goal) tertutup rapat oleh rintangan. Menguji validasi kegagalan di fase kembali.",
+  "width": 8,
+  "height": 8,
+  "robot_capacity": 2,
+  "start": [0, 0],
+  "goal": [7, 7],
+  "obstacles": [
+    [6, 6], [7, 6], [6, 7]
+  ],
+  "items": [
+    [2, 2],
+    [5, 1]
+  ],
+  "expected_reachable": false
+}
