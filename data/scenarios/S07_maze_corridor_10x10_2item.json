@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S07_maze_corridor_10x10_2item",
+  "title": "Uji Skala: Labirin Lorong Sempit (10x10, 2 Item)",
+  "description": "Grid dengan dinding zig-zag panjang yang memaksa robot menempuh jarak jauh. Menguji kecepatan A* dibanding UCS dalam menelusuri koridor.",
+  "width": 10,
+  "height": 10,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7],
+    [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9],
+    [5, 0], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7],
+    [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9]
+  ],
+  "items": [
+    [2, 8],
+    [9, 0]
+  ],
+  "expected_reachable": true
+}
