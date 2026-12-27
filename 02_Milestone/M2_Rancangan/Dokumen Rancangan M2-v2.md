@@ -19,13 +19,13 @@
 
 ## **1. Diagram Arsitektur Sistem**
 
-Sistem simulasi *single-agent* berkapasitas angkut tunggal (**kapasitas $= 1$**, meniru sistem *cube-storage* **AutoStore** atau **forklift/AGV** pembawa 1 muatan per *trip*) pada grid 2D statis ($15 \times 15$ hingga $20 \times 20$) dibagi menjadi empat komponen utama: **Masukan Data Skenario & Antrean Pesanan**, **Mesin Pencarian (*Sequential Single-Item A\** dan *Baseline* UCS/BFS)**, **Visualisasi Grid 2D & Pencatat Metrik Multi-Trip**, serta **Asisten Pelaporan & Diagnosa Berbasis LLM**.
+Sistem simulasi *single-agent* berkapasitas angkut tunggal (**kapasitas $= 1$**, meniru sistem *cube-storage* **AutoStore** atau **forklift/AGV** pembawa 1 muatan per *trip*) pada grid 2D statis ($15 \times 15$ hingga $20 \times 20$) dibagi menjadi empat komponen utama: **Masukan Data Skenario & Antrean Pesanan**, **Mesin Pencarian (*Sequential Single-Item A\** dan *Baseline* UCS)**, **Visualisasi Grid 2D & Pencatat Metrik Multi-Trip**, serta **Asisten Pelaporan & Diagnosa Berbasis LLM**.
 
 ```mermaid
 flowchart TD
     A["Dataset Skenario Gudang (JSON: Grid, Rintangan, Depot, Kapasitas=1, Antrean 1–5+ Item)"] --> B["Parser Peta & Penjadwal Antrean Trip (Sequential Single-Item)"]
     B --> C["Algoritma Inti: A* per Trip (Status carrying, Heuristik Manhattan)"]
-    B --> D["Baseline Pembanding: UCS / BFS per Trip"]
+    B --> D["Baseline Pembanding: UCS per Trip"]
 
     C --> E["Agregasi Rute & Pencatat Metrik Multi-Trip"]
     D --> E
@@ -37,7 +37,7 @@ flowchart TD
 
 **Alur Kerja Sistem:**
 1. **Parser Peta & Penjadwal Antrean Trip:** Membaca file skenario JSON (ukuran grid, rintangan, posisi *drop-off*, kapasitas $= 1$, dan daftar antrean barang pesanan $B_{\text{sisa}}$ misalnya 5 item), lalu memecahnya menjadi antrean *trip* berurutan (1 barang per *trip*).
-2. **Mesin Pencarian (*Sequential Single-Item*):** Menjalankan algoritma **A\*** (teknik inti) dan **UCS/BFS** (*baseline*) pada setiap *trip* ke-$k$ dengan *state* $s_k = ((x, y), \text{carrying})$: berangkat dari posisi saat ini ke item $b_k$, mengambil barang (`carrying = b_k`), lalu mengantarkannya ke titik *drop-off* (`carrying = None`) sebelum melanjutkan ke barang berikutnya.
+2. **Mesin Pencarian (*Sequential Single-Item*):** Menjalankan algoritma **A\*** (teknik inti) dan **UCS** (*baseline*) pada setiap *trip* ke-$k$ dengan *state* $s_k = ((x, y), \text{carrying})$: berangkat dari posisi saat ini ke item $b_k$, mengambil barang (`carrying = b_k`), lalu mengantarkannya ke titik *drop-off* (`carrying = None`) sebelum melanjutkan ke barang berikutnya.
 3. **Visualisasi & Agregasi Metrik:** Menampilkan denah grid 2D beserta rute pergi–pulang tiap *trip*, serta mengagregasi metrik kumulatif (*total path cost*, *round-trip cost* per item, rasio memutar/*detour ratio*, jumlah *node* diekspansi, dan waktu komputasi).
 4. **Komponen *Generative AI* (LLM):** Menerima JSON log agregat lintas skenario (yang seluruh angkanya sudah dihitung oleh Python) beserta konteks spasial kasus anomali untuk menghasilkan laporan kinerja harian AutoStore/forklift berbahasa Indonesia, analisis efisiensi *round-trip* & rekomendasi penataan rak (*slotting*), serta diagnosa rute memutar/`unreachable` (detail *prompt* dan evaluasi LLM akan diimplementasikan pada M4).
 
@@ -57,10 +57,10 @@ $$f(n) = g(n) + h(n)$$
 - $g(n)$: biaya langkah aktual dari posisi awal *trip* ke *node* $n$ (setiap gerak ortogonal bernilai $1$; aksi `Ambil_Barang()` dan `Taruh_Barang()` bernilai $0$).
 - $h(n)$: estimasi biaya heuristik jarak Manhattan menuju penyelesaian *trip* $k$.
 
-### **2.2 Perbandingan dengan Algoritma Alternatif (UCS / BFS)**
-Sesuai tujuan pada Proposal M1, *sequential single-item A\** dibandingkan dengan **Uniform Cost Search (UCS)** (yang ekuivalen dengan BFS karena biaya gerak seragam $= 1$ dan aksi ambil/taruh $= 0$):
+### **2.2 Perbandingan dengan Algoritma Alternatif (UCS)**
+Sesuai tujuan pada Proposal M1, *sequential single-item A\** dibandingkan dengan **Uniform Cost Search (UCS)** sebagai *baseline uninformed search*:
 
-| Aspek | **UCS / BFS (*Baseline*)** | **Sequential Single-Item A\* (Teknik Inti)** |
+| Aspek | **UCS (*Baseline*)** | **Sequential Single-Item A\* (Teknik Inti)** |
 | :--- | :--- | :--- |
 | **Pendekatan** | *Uninformed search* (tanpa heuristik) | *Informed search* ($f(n) = g(n) + h(n)$) |
 | **Kelengkapan** | Lengkap (menemukan solusi jika item terjangkau) | Lengkap (dengan *closed set* dan biaya langkah $\ge 1$) |
@@ -132,11 +132,11 @@ Data berupa **peta grid sintetis** berformat `.json` yang disimpan pada direktor
 
 ## **5. Rencana Metrik Evaluasi dan *Baseline***
 
-- ***Baseline* Pembanding:** **UCS / BFS** per *trip* untuk memvalidasi bahwa *path cost* A\* sama optimalnya dengan *uninformed search* sekaligus mengukur penghematan ekspansi *node*.
+- ***Baseline* Pembanding:** **UCS** per *trip* untuk memvalidasi bahwa *path cost* A\* sama optimalnya dengan *uninformed search* sekaligus mengukur penghematan ekspansi *node*.
 - **Metrik Evaluasi Kuantitatif (Pencarian Rute):**
   1. **Total *Path Cost* Kumulatif:** Total jumlah langkah seluruh *trip* pulang-pergi dari pesanan pertama hingga pesanan terakhir selesai diantar ke *drop-off*.
   2. ***Round-Trip Cost* & *Detour Ratio* per Item:** Jumlah langkah pulang-pergi untuk tiap pesanan $b_k$ beserta rasio pemanjangan jalur akibat rintangan ($\text{actual\_cost} / (2 \cdot d_M(g, b_k))$).
-  3. **Jumlah *Node* Diekspansi:** Total *state* yang diproses dari *frontier* selama seluruh *trip* (A\* vs UCS/BFS).
+  3. **Jumlah *Node* Diekspansi:** Total *state* yang diproses dari *frontier* selama seluruh *trip* (A\* vs UCS).
   4. **Waktu Komputasi:** Durasi eksekusi pencarian (ms/detik).
   5. ***Success Rate*:** Persentase skenario dan *trip* yang berhasil menemukan solusi optimal (atau mendeteksi item *unreachable* dengan tepat).
 

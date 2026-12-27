@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Gudang Single-Carry — Prototipe M3 (Sequential A*)</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1e1e1e;
+      --panel-2: #161616;
+      --border: #2e2e2e;
+      --text: #ececec;
+      --muted: #9e9e9e;
+      --accent: #d4d4d8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --radius: 0.2rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--accent);
+      border: 1px solid #3a3a3a;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 5px; }
+    select, button, input[type="range"] { width: 100%; }
+    select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      font-size: 0.88rem;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    button {
+      background: #3f3f46;
+      color: #f4f4f5;
+      border: 1px solid #52525b;
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #52525b; }
+    button.secondary { background: #27272a; border-color: #3a3a3a; }
+    button.secondary:hover { background: #36363a; }
+    button.success { background: #26593a; border-color: #34734d; }
+    button.success:hover { background: #2f6d47; }
+    input[type="range"], input[type="checkbox"] { accent-color: #a1a1aa; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .checkbox-row input { width: auto; }
+    .desc-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--panel-2);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); }
+    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      background: #111111;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 13px; height: 13px; border-radius: var(--radius); display: inline-block; }
+    .status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .pill-ok {
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+    .pill-fail {
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      width: auto;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.05); }
+    .tab-btn.active {
+      background: #2b2b2e;
+      border-color: #3f3f46;
+      color: var(--text);
+    }
+    pre {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.76rem;
+      color: #d4d4d8;
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Simulasi Navigasi Robot Gudang AutoStore/Forklift (Single-Carry)</h1>
+      <p>Topik 4 — Kelompok F | Prototipe v1 (M3): Sequential Single-Item A* vs Baseline UCS</p>
+    </div>
+    <span class="badge">Kapasitas = 1 | Heuristik Manhattan</span>
+  </header>
+
+  <div class="container">
+    <!-- Left Sidebar Controls -->
+    <div>
+      <div class="card">
+        <h2>Kontrol Simulasi</h2>
+        <label for="scenarioSelect">Pilih Skenario Uji (5 Kasus M3)</label>
+        <select id="scenarioSelect"></select>
+
+        <div id="scenarioDesc" class="desc-box">Memuat skenario...</div>
+
+        <label for="algoSelect">Algoritma Pencarian</label>
+        <select id="algoSelect">
+          <option value="astar">Sequential A* (Teknik Inti — Heuristik Manhattan)</option>
+          <option value="ucs">UCS (Baseline Uninformed Search)</option>
+        </select>
+
+        <label for="tripSelect">Filter Tampilan Trip</label>
+        <select id="tripSelect">
+          <option value="all">Semua Trip Berurutan</option>
+        </select>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="showExplored" checked />
+          <label for="showExplored" style="margin:0;color:var(--text);">Tampilkan Area Node Diekspansi</label>
+        </div>
+
+        <div class="btn-row">
+          <button id="runBtn">Jalankan Simulasi</button>
+          <button id="runAllBtn" class="success">Uji Semua (5 Kasus)</button>
+        </div>
+
+        <label for="speedRange">Kecepatan Animasi: <span id="speedLabel">80 ms/langkah</span></label>
+        <input type="range" id="speedRange" min="15" max="250" value="80" />
+
+        <div class="btn-row-4">
+          <button id="playBtn" class="secondary">Play</button>
+          <button id="pauseBtn" class="secondary">Pause</button>
+          <button id="stepBtn" class="secondary">Step</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Perbandingan A* vs UCS</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Metrik</th>
+              <th>A*</th>
+              <th>UCS</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><td colspan="3" style="color:var(--muted)">Belum dijalankan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Main Right Area -->
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Total Path Cost</div>
+          <div class="value" id="kpiCost">-</div>
+          <div class="sub" id="kpiCostSub">Langkah kumulatif</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Node Diekspansi</div>
+          <div class="value" id="kpiNodes">-</div>
+          <div class="sub" id="kpiSaving">Hemat vs UCS: -</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Rata-rata Detour</div>
+          <div class="value" id="kpiDetour">-</div>
+          <div class="sub" id="kpiTime">Waktu: - ms</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Status Kasus Uji</div>
+          <div class="value" id="kpiStatus">-</div>
+          <div class="sub" id="kpiItems">Item terantar: -</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar">
+          <span id="animInfo">Langkah: 0 / 0 | Status Robot: Idle (carrying = None)</span>
+          <span id="hoverCoord">Koordinat: -</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="gridCanvas" width="600" height="600"></canvas>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch" style="background:#404040"></span> Rak / Rintangan</div>
+            <div class="legend-item"><span class="swatch" style="background:#22c55e"></span> Depot / Drop-off</div>
+            <div class="legend-item"><span class="swatch" style="background:#a855f7"></span> Barang Pesanan</div>
+            <div class="legend-item"><span class="swatch" style="background:#60a5fa"></span> Rute Pergi (Kosong)</div>
+            <div class="legend-item"><span class="swatch" style="background:#f59e0b"></span> Rute Kembali (Bawa Barang)</div>
+            <div class="legend-item"><span class="swatch" style="background:rgba(212,212,216,0.2)"></span> Node Diekspansi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tripsTab">Detail per Trip</button>
+          <button class="tab-btn" data-tab="batchTab">Hasil Uji Batch (5 Kasus)</button>
+          <button class="tab-btn" data-tab="llmTab">Preview JSON untuk LLM (M4)</button>
+        </div>
+
+        <div id="tripsTab">
+          <table>
+            <thead>
+              <tr>
+                <th>Trip</th>
+                <th>Target Item</th>
+                <th>Status</th>
+                <th>Cost</th>
+                <th>Manhattan (2x)</th>
+                <th>Detour</th>
+                <th>Node</th>
+              </tr>
+            </thead>
+            <tbody id="tripsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="batchTab" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Skenario</th>
+                <th>Cost</th>
+                <th>Node A*</th>
+                <th>Node UCS</th>
+                <th>Hemat Node</th>
+                <th>Avg Detour</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="batchBody">
+              <tr><td colspan="7" style="color:var(--muted)">Klik "Uji Semua (5 Kasus)" untuk menjalankan evaluasi batch.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="llmTab" style="display:none;">
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+            JSON log agregat ini dihitung oleh Python untuk dikirim ke komponen LLM pada <b>Milestone 4</b> (mencegah halusinasi hitungan).
+          </p>
+          <pre id="llmJsonPre">{}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gridCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let scenarios = [];
+    let currentData = null;
+    let frames = [];
+    let frameIdx = 0;
+    let animTimer = null;
+
+    const scenarioSelect = document.getElementById('scenarioSelect');
+    const algoSelect = document.getElementById('algoSelect');
+    const tripSelect = document.getElementById('tripSelect');
+    const showExploredEl = document.getElementById('showExplored');
+    const speedRange = document.getElementById('speedRange');
+    const speedLabel = document.getElementById('speedLabel');
+
+    speedRange.addEventListener('input', () => {
+      speedLabel.textContent = `${speedRange.value} ms/langkah`;
+      if (animTimer) { stopAnim(); startAnim(); }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['tripsTab', 'batchTab', 'llmTab'].forEach(id => {
+          document.getElementById(id).style.display = (id === btn.dataset.tab) ? 'block' : 'none';
+        });
+      });
+    });
+
+    async function loadScenarios() {
+      const res = await fetch('/api/scenarios');
+      scenarios = await res.json();
+      scenarioSelect.innerHTML = '';
+      scenarios.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.scenario_id;
+        opt.textContent = `${s.scenario_id} — ${s.title}`;
+        scenarioSelect.appendChild(opt);
+      });
+      updateScenarioDesc();
+      await runCurrentScenario();
+    }
+
+    function updateScenarioDesc() {
+      const sc = scenarios.find(s => s.scenario_id === scenarioSelect.value);
+      if (sc) {
+        document.getElementById('scenarioDesc').innerHTML =
+          `<b>${sc.title}</b><br>${sc.description}<br>Grid: <b>${sc.width}×${sc.height}</b> | Pesanan: <b>${sc.items.length} item</b> | Expected Reachable: <b>${sc.expected_reachable}</b>`;
+      }
+    }
+
+    scenarioSelect.addEventListener('change', () => {
+      updateScenarioDesc();
+      runCurrentScenario();
+    });
+    algoSelect.addEventListener('change', runCurrentScenario);
+    showExploredEl.addEventListener('change', drawGrid);
+    tripSelect.addEventListener('change', () => {
+      stopAnim();
+      buildFrames();
+      frameIdx = 0;
+      drawGrid();
+    });
+
+    async function runCurrentScenario() {
+      stopAnim();
+      const scId = scenarioSelect.value;
+      const algo = algoSelect.value;
+      const res = await fetch(`/api/run?scenario_id=${encodeURIComponent(scId)}&algorithm=${encodeURIComponent(algo)}`);
+      currentData = await res.json();
+
+      // Populate trip filter
+      tripSelect.innerHTML = '<option value="all">Semua Trip Berurutan</option>';
+      currentData.result.trips.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = String(t.trip_index);
+        opt.textContent = `Trip #${t.trip_index} — Item [${t.item[0]}, ${t.item[1]}] (${t.reachable ? 'Cost ' + t.path_cost : 'UNREACHABLE'})`;
+        tripSelect.appendChild(opt);
+      });
+
+      renderKPIs();
+      renderTripsTable();
+      document.getElementById('llmJsonPre').textContent = JSON.stringify(currentData.llm_json_preview, null, 2);
+
+      buildFrames();
+      frameIdx = 0;
+      drawGrid();
+    }
+
+    function renderKPIs() {
+      const r = currentData.result;
+      const c = currentData.comparison;
+      document.getElementById('kpiCost').textContent = r.total_path_cost;
+      document.getElementById('kpiCostSub').textContent = `Optimal match UCS: ${c.astar_cost === c.ucs_cost ? 'Ya' : 'Tidak'}`;
+      document.getElementById('kpiNodes').textContent = r.total_nodes_expanded;
+      document.getElementById('kpiSaving').textContent = `Hemat A* vs UCS: ${c.node_saving_pct}%`;
+      document.getElementById('kpiDetour').textContent = r.avg_detour_ratio ? `${r.avg_detour_ratio}x` : '-';
+      document.getElementById('kpiTime').textContent = `Waktu: ${r.total_runtime_ms} ms`;
+      document.getElementById('kpiStatus').innerHTML = r.passed
+        ? '<span class="pill-ok">BERHASIL</span>'
+        : '<span class="pill-fail">GAGAL</span>';
+      document.getElementById('kpiItems').textContent = `Terantar: ${r.reachable_items}/${r.total_items} item`;
+
+      document.getElementById('compareBody').innerHTML = `
+        <tr><td>Total Path Cost</td><td><b>${c.astar_cost}</b></td><td>${c.ucs_cost}</td></tr>
+        <tr><td>Node Diekspansi</td><td><b>${c.astar_nodes}</b></td><td>${c.ucs_nodes}</td></tr>
+        <tr><td>Penghematan Node</td><td colspan="2"><b style="color:#4ade80">${c.node_saving_pct}% lebih sedikit</b></td></tr>
+        <tr><td>Waktu (ms)</td><td>${c.astar_ms} ms</td><td>${c.ucs_ms} ms</td></tr>
+      `;
+    }
+
+    function renderTripsTable() {
+      const tbody = document.getElementById('tripsBody');
+      tbody.innerHTML = '';
+      currentData.result.trips.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>#${t.trip_index}</td>
+          <td>[${t.item[0]}, ${t.item[1]}]</td>
+          <td>${t.reachable ? '<span class="pill-ok">Reachable</span>' : '<span class="pill-fail">Unreachable</span>'}</td>
+          <td>${t.reachable ? t.path_cost : '-'}</td>
+          <td>${t.manhattan_round_trip}</td>
+          <td>${t.detour_ratio ? t.detour_ratio + 'x' : '-'}</td>
+          <td>${t.nodes_expanded}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function getSelectedTrips() {
+      if (!currentData) return [];
+      const val = tripSelect.value;
+      if (val === 'all') return currentData.result.trips;
+      return currentData.result.trips.filter(t => String(t.trip_index) === val);
+    }
+
+    function buildFrames() {
+      frames = [];
+      const trips = getSelectedTrips();
+      const delivered = new Set();
+      trips.forEach(t => {
+        if (!t.reachable) return;
+        t.path_to_item.forEach(pos => {
+          frames.push({ pos, carrying: false, tripIndex: t.trip_index, item: t.item, delivered: new Set(delivered) });
+        });
+        t.path_to_goal.forEach(pos => {
+          frames.push({ pos, carrying: true, tripIndex: t.trip_index, item: t.item, delivered: new Set(delivered) });
+        });
+        delivered.add(`${t.item[0]},${t.item[1]}`);
+      });
+    }
+
+    function drawGrid() {
+      if (!currentData) return;
+      const sc = currentData.scenario;
+      const trips = getSelectedTrips();
+      const size = Math.min(600, Math.max(420, sc.width * 30));
+      canvas.width = size;
+      canvas.height = size;
+      const cellW = canvas.width / sc.width;
+      const cellH = canvas.height / sc.height;
+
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Explored cells
+      if (showExploredEl.checked) {
+        ctx.fillStyle = 'rgba(212, 212, 216, 0.14)';
+        const seen = new Set();
+        trips.forEach(t => {
+          (t.explored_cells || []).forEach(([x, y]) => {
+            const key = `${x},${y}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              ctx.fillRect(x * cellW + 1, y * cellH + 1, cellW - 2, cellH - 2);
+            }
+          });
+        });
+      }
+
+      // Grid lines
+      ctx.strokeStyle = '#262626';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= sc.width; x++) {
+        ctx.beginPath(); ctx.moveTo(x * cellW, 0); ctx.lineTo(x * cellW, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= sc.height; y++) {
+        ctx.beginPath(); ctx.moveTo(0, y * cellH); ctx.lineTo(canvas.width, y * cellH); ctx.stroke();
+      }
+
+      // Obstacles
+      ctx.fillStyle = '#404040';
+      sc.obstacles.forEach(([x, y]) => {
+        ctx.fillRect(x * cellW + 2, y * cellH + 2, cellW - 4, cellH - 4);
+      });
+
+      // Draw paths for selected trips
+      trips.forEach(t => {
+        if (!t.reachable) return;
+        drawPolyline(t.path_to_item, '#60a5fa', 3, -3, cellW, cellH);
+        drawPolyline(t.path_to_goal, '#f59e0b', 3, 3, cellW, cellH);
+      });
+
+      // Depot / Drop-off
+      const [gx, gy] = sc.goal;
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(gx * cellW + 4, gy * cellH + 4, cellW - 8, cellH - 8);
+      ctx.fillStyle = '#052e16';
+      ctx.font = `bold ${Math.max(10, Math.floor(cellW * 0.42))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('D', gx * cellW + cellW / 2, gy * cellH + cellH / 2);
+
+      // Items
+      const curFrame = frames[frameIdx] || null;
+      sc.items.forEach(([ix, iy], idx) => {
+        const key = `${ix},${iy}`;
+        const isDelivered = curFrame && curFrame.delivered.has(key);
+        const tripObj = currentData.result.trips[idx];
+        const unreachable = tripObj && !tripObj.reachable;
+
+        ctx.beginPath();
+        ctx.arc(ix * cellW + cellW / 2, iy * cellH + cellH / 2, cellW * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = unreachable ? '#ef4444' : (isDelivered ? '#525252' : '#a855f7');
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.max(9, Math.floor(cellW * 0.36))}px sans-serif`;
+        ctx.fillText(String(idx + 1), ix * cellW + cellW / 2, iy * cellH + cellH / 2);
+      });
+
+      // Robot
+      const rPos = curFrame ? curFrame.pos : sc.start;
+      const carrying = curFrame ? curFrame.carrying : false;
+      ctx.beginPath();
+      ctx.arc(rPos[0] * cellW + cellW / 2, rPos[1] * cellH + cellH / 2, cellW * 0.38, 0, Math.PI * 2);
+      ctx.fillStyle = carrying ? '#f59e0b' : '#60a5fa';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.fillStyle = '#111111';
+      ctx.font = `bold ${Math.max(10, Math.floor(cellW * 0.36))}px sans-serif`;
+      ctx.fillText(carrying ? 'R+' : 'R', rPos[0] * cellW + cellW / 2, rPos[1] * cellH + cellH / 2);
+
+      // Status text
+      if (curFrame) {
+        document.getElementById('animInfo').textContent =
+          `Langkah: ${frameIdx + 1} / ${frames.length} | Trip #${curFrame.tripIndex} | Posisi: [${rPos[0]}, ${rPos[1]}] | carrying = ${carrying ? JSON.stringify(curFrame.item) : 'None'}`;
+      } else {
+        document.getElementById('animInfo').textContent =
+          `Langkah: 0 / ${frames.length} | Posisi: [${sc.start[0]}, ${sc.start[1]}] | carrying = None`;
+      }
+    }
+
+    function drawPolyline(points, color, width, offset, cellW, cellH) {
+      if (!points || points.length < 2) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      points.forEach(([x, y], i) => {
+        const px = x * cellW + cellW / 2 + offset;
+        const py = y * cellH + cellH / 2 + offset;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    canvas.addEventListener('mousemove', e => {
+      if (!currentData) return;
+      const rect = canvas.getBoundingClientRect();
+      const sc = currentData.scenario;
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * sc.width);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * sc.height);
+      if (x >= 0 && x < sc.width && y >= 0 && y < sc.height) {
+        document.getElementById('hoverCoord').textContent = `Koordinat: (${x}, ${y})`;
+      }
+    });
+
+    function startAnim() {
+      if (frames.length === 0) return;
+      if (frameIdx >= frames.length - 1) frameIdx = 0;
+      stopAnim();
+      animTimer = setInterval(() => {
+        if (frameIdx < frames.length - 1) {
+          frameIdx++;
+          drawGrid();
+        } else {
+          stopAnim();
+        }
+      }, Number(speedRange.value));
+    }
+
+    function stopAnim() {
+      if (animTimer) { clearInterval(animTimer); animTimer = null; }
+    }
+
+    document.getElementById('runBtn').addEventListener('click', runCurrentScenario);
+    document.getElementById('playBtn').addEventListener('click', startAnim);
+    document.getElementById('pauseBtn').addEventListener('click', stopAnim);
+    document.getElementById('stepBtn').addEventListener('click', () => {
+      stopAnim();
+      if (frameIdx < frames.length - 1) { frameIdx++; drawGrid(); }
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      stopAnim(); frameIdx = 0; drawGrid();
+    });
+
+    document.getElementById('runAllBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/run-all');
+      const report = await res.json();
+      const tbody = document.getElementById('batchBody');
+      tbody.innerHTML = '';
+      report.results.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.scenario_id}</td>
+          <td>${r.astar.total_path_cost}</td>
+          <td><b>${r.astar.total_nodes_expanded}</b></td>
+          <td>${r.ucs.total_nodes_expanded}</td>
+          <td style="color:#4ade80"><b>${r.node_saving_pct}%</b></td>
+          <td>${r.astar.avg_detour_ratio ? r.astar.avg_detour_ratio + 'x' : '-'}</td>
+          <td>${r.status === 'BERHASIL' ? '<span class="pill-ok">BERHASIL</span>' : '<span class="pill-fail">GAGAL</span>'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.querySelector('[data-tab="batchTab"]').click();
+    });
+
+    loadScenarios();
+  </script>
+</body>
+</html>

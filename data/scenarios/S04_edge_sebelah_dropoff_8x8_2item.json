@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S04_edge_sebelah_dropoff_8x8_2item",
+  "title": "Edge Case: Item Tepat di Sebelah Drop-off (8x8, 2 Item)",
+  "description": "Grid 8x8 untuk menguji kasus batas di mana pesanan pertama berada tepat di sebelah drop-off (jarak 1 sel) dan pesanan kedua di sudut terjauh.",
+  "width": 8,
+  "height": 8,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [2, 0], [2, 1], [2, 2], [2, 3],
+    [5, 4], [5, 5], [5, 6]
+  ],
+  "items": [
+    [1, 0],
+    [7, 7]
+  ],
+  "expected_reachable": true
+}

@@ -1,0 +1,22 @@
+{
+  "scenario_id": "S05_edge_unreachable_8x8_3item",
+  "title": "Edge Case: Item Terblokir / Unreachable (8x8, 3 Item)",
+  "description": "Grid 8x8 untuk menguji deteksi kegagalan aman ketika pesanan ke-2 di [4,4] terkurung penuh oleh rintangan sementara item lain tetap dapat diantar.",
+  "width": 8,
+  "height": 8,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [2, 1], [2, 2], [2, 3],
+    [3, 3], [4, 3], [5, 3],
+    [3, 4], [5, 4],
+    [3, 5], [4, 5], [5, 5]
+  ],
+  "items": [
+    [3, 1],
+    [4, 4],
+    [7, 6]
+  ],
+  "expected_reachable": false
+}

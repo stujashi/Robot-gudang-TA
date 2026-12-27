@@ -1,0 +1,1037 @@
+{
+  "prototype_version": "v1.0-M3",
+  "total_scenarios": 5,
+  "passed_scenarios": 5,
+  "failed_scenarios": 0,
+  "avg_node_saving_pct": 62.08,
+  "results": [
+    {
+      "scenario_id": "S01_lorong_15x15_5item",
+      "title": "Gudang Lorong Standar (15x15, 5 Item)",
+      "grid": "15x15",
+      "items_count": 5,
+      "expected_reachable": true,
+      "astar": {
+        "scenario_id": "S01_lorong_15x15_5item",
+        "title": "Gudang Lorong Standar (15x15, 5 Item)",
+        "algorithm": "astar",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 5,
+        "reachable_items": 5,
+        "unreachable_items": 0,
+        "total_path_cost": 152,
+        "total_nodes_expanded": 206,
+        "total_runtime_ms": 4.1707,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 14,
+            "manhattan_round_trip": 14,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 22,
+            "runtime_ms": 0.5475
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              6,
+              5
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 22,
+            "manhattan_round_trip": 22,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 40,
+            "runtime_ms": 0.7579
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              10,
+              8
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 36,
+            "manhattan_round_trip": 36,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 44,
+            "runtime_ms": 0.8812
+          },
+          {
+            "trip_index": 4,
+            "item": [
+              12,
+              3
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 30,
+            "manhattan_round_trip": 30,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 48,
+            "runtime_ms": 0.9396
+          },
+          {
+            "trip_index": 5,
+            "item": [
+              13,
+              12
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 50,
+            "manhattan_round_trip": 50,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 52,
+            "runtime_ms": 1.0445
+          }
+        ]
+      },
+      "ucs": {
+        "scenario_id": "S01_lorong_15x15_5item",
+        "title": "Gudang Lorong Standar (15x15, 5 Item)",
+        "algorithm": "ucs",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 5,
+        "reachable_items": 5,
+        "unreachable_items": 0,
+        "total_path_cost": 152,
+        "total_nodes_expanded": 1514,
+        "total_runtime_ms": 25.694,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 14,
+            "manhattan_round_trip": 14,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 135,
+            "runtime_ms": 2.4692
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              6,
+              5
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 22,
+            "manhattan_round_trip": 22,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 294,
+            "runtime_ms": 3.9377
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              10,
+              8
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 36,
+            "manhattan_round_trip": 36,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 378,
+            "runtime_ms": 7.2602
+          },
+          {
+            "trip_index": 4,
+            "item": [
+              12,
+              3
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 30,
+            "manhattan_round_trip": 30,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 329,
+            "runtime_ms": 5.529
+          },
+          {
+            "trip_index": 5,
+            "item": [
+              13,
+              12
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 50,
+            "manhattan_round_trip": 50,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 378,
+            "runtime_ms": 6.4979
+          }
+        ]
+      },
+      "optimal_match": true,
+      "node_saving_pct": 86.39,
+      "status": "BERHASIL"
+    },
+    {
+      "scenario_id": "S02_rintangan_U_10x10_3item",
+      "title": "Rintangan Bentuk U & Jalan Buntu (10x10, 3 Item)",
+      "grid": "10x10",
+      "items_count": 3,
+      "expected_reachable": true,
+      "astar": {
+        "scenario_id": "S02_rintangan_U_10x10_3item",
+        "title": "Rintangan Bentuk U & Jalan Buntu (10x10, 3 Item)",
+        "algorithm": "astar",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 3,
+        "reachable_items": 3,
+        "unreachable_items": 0,
+        "total_path_cost": 112,
+        "total_nodes_expanded": 280,
+        "total_runtime_ms": 3.5707,
+        "avg_detour_ratio": 2.165,
+        "max_detour_ratio": 2.429,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 34,
+            "manhattan_round_trip": 14,
+            "detour_ratio": 2.429,
+            "nodes_expanded": 92,
+            "runtime_ms": 1.2915
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              5,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 30,
+            "manhattan_round_trip": 18,
+            "detour_ratio": 1.667,
+            "nodes_expanded": 86,
+            "runtime_ms": 1.1057
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              9,
+              1
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 48,
+            "manhattan_round_trip": 20,
+            "detour_ratio": 2.4,
+            "nodes_expanded": 102,
+            "runtime_ms": 1.1735
+          }
+        ]
+      },
+      "ucs": {
+        "scenario_id": "S02_rintangan_U_10x10_3item",
+        "title": "Rintangan Bentuk U & Jalan Buntu (10x10, 3 Item)",
+        "algorithm": "ucs",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 3,
+        "reachable_items": 3,
+        "unreachable_items": 0,
+        "total_path_cost": 112,
+        "total_nodes_expanded": 454,
+        "total_runtime_ms": 6.9851,
+        "avg_detour_ratio": 2.165,
+        "max_detour_ratio": 2.429,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 34,
+            "manhattan_round_trip": 14,
+            "detour_ratio": 2.429,
+            "nodes_expanded": 151,
+            "runtime_ms": 2.4089
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              5,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 30,
+            "manhattan_round_trip": 18,
+            "detour_ratio": 1.667,
+            "nodes_expanded": 151,
+            "runtime_ms": 2.674
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              9,
+              1
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 48,
+            "manhattan_round_trip": 20,
+            "detour_ratio": 2.4,
+            "nodes_expanded": 152,
+            "runtime_ms": 1.9022
+          }
+        ]
+      },
+      "optimal_match": true,
+      "node_saving_pct": 38.33,
+      "status": "BERHASIL"
+    },
+    {
+      "scenario_id": "S03_gudang_padat_20x20_6item",
+      "title": "Gudang Padat Multi-Pesanan (20x20, 6 Item)",
+      "grid": "20x20",
+      "items_count": 6,
+      "expected_reachable": true,
+      "astar": {
+        "scenario_id": "S03_gudang_padat_20x20_6item",
+        "title": "Gudang Padat Multi-Pesanan (20x20, 6 Item)",
+        "algorithm": "astar",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 6,
+        "reachable_items": 6,
+        "unreachable_items": 0,
+        "total_path_cost": 258,
+        "total_nodes_expanded": 592,
+        "total_runtime_ms": 13.9684,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              5
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 16,
+            "manhattan_round_trip": 16,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 28,
+            "runtime_ms": 0.7894
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              7,
+              11
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 36,
+            "manhattan_round_trip": 36,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 50,
+            "runtime_ms": 1.1145
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              10,
+              3
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 26,
+            "manhattan_round_trip": 26,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 44,
+            "runtime_ms": 0.9364
+          },
+          {
+            "trip_index": 4,
+            "item": [
+              13,
+              16
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 58,
+            "manhattan_round_trip": 58,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 155,
+            "runtime_ms": 3.5871
+          },
+          {
+            "trip_index": 5,
+            "item": [
+              16,
+              9
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 50,
+            "manhattan_round_trip": 50,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 117,
+            "runtime_ms": 2.8118
+          },
+          {
+            "trip_index": 6,
+            "item": [
+              18,
+              18
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 72,
+            "manhattan_round_trip": 72,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 198,
+            "runtime_ms": 4.7292
+          }
+        ]
+      },
+      "ucs": {
+        "scenario_id": "S03_gudang_padat_20x20_6item",
+        "title": "Gudang Padat Multi-Pesanan (20x20, 6 Item)",
+        "algorithm": "ucs",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 6,
+        "reachable_items": 6,
+        "unreachable_items": 0,
+        "total_path_cost": 258,
+        "total_nodes_expanded": 2954,
+        "total_runtime_ms": 71.3836,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              5
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 16,
+            "manhattan_round_trip": 16,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 163,
+            "runtime_ms": 3.8545
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              7,
+              11
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 36,
+            "manhattan_round_trip": 36,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 567,
+            "runtime_ms": 11.9024
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              10,
+              3
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 26,
+            "manhattan_round_trip": 26,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 383,
+            "runtime_ms": 8.1441
+          },
+          {
+            "trip_index": 4,
+            "item": [
+              13,
+              16
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 58,
+            "manhattan_round_trip": 58,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 618,
+            "runtime_ms": 17.9203
+          },
+          {
+            "trip_index": 5,
+            "item": [
+              16,
+              9
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 50,
+            "manhattan_round_trip": 50,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 605,
+            "runtime_ms": 16.3211
+          },
+          {
+            "trip_index": 6,
+            "item": [
+              18,
+              18
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 72,
+            "manhattan_round_trip": 72,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 618,
+            "runtime_ms": 13.2412
+          }
+        ]
+      },
+      "optimal_match": true,
+      "node_saving_pct": 79.96,
+      "status": "BERHASIL"
+    },
+    {
+      "scenario_id": "S04_edge_sebelah_dropoff_8x8_2item",
+      "title": "Edge Case: Item Tepat di Sebelah Drop-off (8x8, 2 Item)",
+      "grid": "8x8",
+      "items_count": 2,
+      "expected_reachable": true,
+      "astar": {
+        "scenario_id": "S04_edge_sebelah_dropoff_8x8_2item",
+        "title": "Edge Case: Item Tepat di Sebelah Drop-off (8x8, 2 Item)",
+        "algorithm": "astar",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 2,
+        "reachable_items": 2,
+        "unreachable_items": 0,
+        "total_path_cost": 30,
+        "total_nodes_expanded": 60,
+        "total_runtime_ms": 0.4464,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              1,
+              0
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 2,
+            "manhattan_round_trip": 2,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 4,
+            "runtime_ms": 0.0394
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              7,
+              7
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 28,
+            "manhattan_round_trip": 28,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 56,
+            "runtime_ms": 0.407
+          }
+        ]
+      },
+      "ucs": {
+        "scenario_id": "S04_edge_sebelah_dropoff_8x8_2item",
+        "title": "Edge Case: Item Tepat di Sebelah Drop-off (8x8, 2 Item)",
+        "algorithm": "ucs",
+        "expected_reachable": true,
+        "all_reachable": true,
+        "passed": true,
+        "total_items": 2,
+        "reachable_items": 2,
+        "unreachable_items": 0,
+        "total_path_cost": 30,
+        "total_nodes_expanded": 122,
+        "total_runtime_ms": 0.7348,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              1,
+              0
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 2,
+            "manhattan_round_trip": 2,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 8,
+            "runtime_ms": 0.0566
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              7,
+              7
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 28,
+            "manhattan_round_trip": 28,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 114,
+            "runtime_ms": 0.6782
+          }
+        ]
+      },
+      "optimal_match": true,
+      "node_saving_pct": 50.82,
+      "status": "BERHASIL"
+    },
+    {
+      "scenario_id": "S05_edge_unreachable_8x8_3item",
+      "title": "Edge Case: Item Terblokir / Unreachable (8x8, 3 Item)",
+      "grid": "8x8",
+      "items_count": 3,
+      "expected_reachable": false,
+      "astar": {
+        "scenario_id": "S05_edge_unreachable_8x8_3item",
+        "title": "Edge Case: Item Terblokir / Unreachable (8x8, 3 Item)",
+        "algorithm": "astar",
+        "expected_reachable": false,
+        "all_reachable": false,
+        "passed": true,
+        "total_items": 3,
+        "reachable_items": 2,
+        "unreachable_items": 1,
+        "total_path_cost": 34,
+        "total_nodes_expanded": 92,
+        "total_runtime_ms": 0.6982,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              1
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 8,
+            "manhattan_round_trip": 8,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 12,
+            "runtime_ms": 0.0978
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              4,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": false,
+            "path_cost": 0,
+            "manhattan_round_trip": 16,
+            "detour_ratio": null,
+            "nodes_expanded": 52,
+            "runtime_ms": 0.3788
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              7,
+              6
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 26,
+            "manhattan_round_trip": 26,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 28,
+            "runtime_ms": 0.2216
+          }
+        ]
+      },
+      "ucs": {
+        "scenario_id": "S05_edge_unreachable_8x8_3item",
+        "title": "Edge Case: Item Terblokir / Unreachable (8x8, 3 Item)",
+        "algorithm": "ucs",
+        "expected_reachable": false,
+        "all_reachable": false,
+        "passed": true,
+        "total_items": 3,
+        "reachable_items": 2,
+        "unreachable_items": 1,
+        "total_path_cost": 34,
+        "total_nodes_expanded": 204,
+        "total_runtime_ms": 1.2937,
+        "avg_detour_ratio": 1.0,
+        "max_detour_ratio": 1.0,
+        "trips": [
+          {
+            "trip_index": 1,
+            "item": [
+              3,
+              1
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 8,
+            "manhattan_round_trip": 8,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 48,
+            "runtime_ms": 0.3128
+          },
+          {
+            "trip_index": 2,
+            "item": [
+              4,
+              4
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": false,
+            "path_cost": 0,
+            "manhattan_round_trip": 16,
+            "detour_ratio": null,
+            "nodes_expanded": 52,
+            "runtime_ms": 0.3362
+          },
+          {
+            "trip_index": 3,
+            "item": [
+              7,
+              6
+            ],
+            "start_pos": [
+              0,
+              0
+            ],
+            "goal_pos": [
+              0,
+              0
+            ],
+            "reachable": true,
+            "path_cost": 26,
+            "manhattan_round_trip": 26,
+            "detour_ratio": 1.0,
+            "nodes_expanded": 104,
+            "runtime_ms": 0.6447
+          }
+        ]
+      },
+      "optimal_match": true,
+      "node_saving_pct": 54.9,
+      "status": "BERHASIL"
+    }
+  ]
+}
