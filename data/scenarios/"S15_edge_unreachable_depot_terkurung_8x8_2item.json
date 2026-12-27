@@ -1,0 +1,18 @@
+{
+  "scenario_id": "S15_edge_unreachable_depot_terkurung_8x8_2item",
+  "title": "Edge Case: Titik Start/Depot Terkurung (8x8, 2 Item)",
+  "description": "Rintangan menutup akses keluar langsung dari titik depot [0,0] sehingga robot tidak dapat bergerak ke item mana pun.",
+  "width": 8,
+  "height": 8,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [1, 0], [0, 1]
+  ],
+  "items": [
+    [3, 3],
+    [6, 6]
+  ],
+  "expected_reachable": false
+}
