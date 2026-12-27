@@ -1,0 +1,22 @@
+{
+  "scenario_id": "S18_edge_unreachable_kotak_20x20_4item",
+  "title": "Edge Case: Kotak Tertutup di Gudang Besar (20x20, 4 Item)",
+  "description": "Grid 20x20 dengan 3 pesanan terjangkau dan 1 pesanan ke-3 di [10,10] terkurung dalam kotak tertutup.",
+  "width": 20,
+  "height": 20,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [9, 9], [10, 9], [11, 9],
+    [9, 10], [11, 10],
+    [9, 11], [10, 11], [11, 11]
+  ],
+  "items": [
+    [4, 4],
+    [15, 5],
+    [10, 10],
+    [18, 18]
+  ],
+  "expected_reachable": false
+}
