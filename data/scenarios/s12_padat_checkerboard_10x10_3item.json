@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S12_padat_checkerboard_10x10_3item",
+  "title": "Pola Rak Papan Catur (10x10, 3 Item)",
+  "description": "Rintangan berselang-seling menyerupai pola papan catur jarang untuk menguji banyak alternatif rute optimal yang sama pendek.",
+  "width": 10,
+  "height": 10,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [2, 2], [4, 2], [6, 2], [8, 2],
+    [1, 5], [3, 5], [5, 5], [7, 5],
+    [2, 8], [4, 8], [6, 8], [8, 8]
+  ],
+  "items": [
+    [5, 2],
+    [2, 5],
+    [9, 9]
+  ],
+  "expected_reachable": true
+}
