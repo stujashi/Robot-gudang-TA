@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S11_edge_kosong_tanpa_rak_15x15_5item",
+  "title": "Edge Case: Gudang Kosong Tanpa Rintangan (15x15, 5 Item)",
+  "description": "Grid 15x15 tanpa satu pun rintangan untuk memastikan detour ratio bernilai tepat 1.0 pada seluruh trip.",
+  "width": 15,
+  "height": 15,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [],
+  "items": [
+    [2, 5],
+    [6, 1],
+    [9, 8],
+    [12, 4],
+    [14, 14]
+  ],
+  "expected_reachable": true
+}
