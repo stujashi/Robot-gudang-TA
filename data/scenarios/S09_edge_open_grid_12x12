@@ -1,0 +1,17 @@
+{
+  "scenario_id": "S09_edge_open_grid_12x12",
+  "title": "Edge Case: Ruang Terbuka Tanpa Rintangan (12x12, 3 Item)",
+  "description": "Tidak ada rintangan sama sekali. Digunakan sebagai tolok ukur (baseline) efisiensi node expansion A* terhadap UCS pada ruang bebas.",
+  "width": 12,
+  "height": 12,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [],
+  "items": [
+    [10, 2],
+    [5, 9],
+    [11, 11]
+  ],
+  "expected_reachable": true
+}
