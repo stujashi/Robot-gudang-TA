@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S20_gudang_terbuka_15x15_4item",
+  "title": "Gudang Terbuka: Uji Skalabilitas 4 Item (15x15, 4 Item)",
+  "description": "Grid 15x15 dengan sedikit rintangan untuk mengukur penghematan ekspansi node A* dibandingkan UCS pada jarak jauh.",
+  "width": 15,
+  "height": 15,
+  "robot_capacity": 1,
+  "start": [0, 0],
+  "goal": [0, 0],
+  "obstacles": [
+    [4, 4], [4, 5], [10, 10], [10, 11]
+  ],
+  "items": [
+    [3, 12],
+    [8, 3],
+    [13, 6],
+    [14, 14]
+  ],
+  "expected_reachable": true
+}
